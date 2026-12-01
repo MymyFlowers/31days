@@ -31,7 +31,7 @@ h1{font:800 clamp(2.4rem,9vw,4rem)/1 var(--d);letter-spacing:-.02em}
 .door::before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.24);border-radius:8px}
 .door::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px rgba(0,0,0,.18)}
 .cell:not(.lock):not(.open) .door:hover{transform:rotateY(-14deg)}
-.cell.open .door{transform:rotateY(-74deg);pointer-events:none}
+.cell.open .door{transform:rotateY(-74deg)}
 .cell.open .in{cursor:pointer}
 .cell.lock .door{filter:saturate(.45) brightness(.7);cursor:not-allowed}
 .cell.new .door{box-shadow:0 0 0 1.5px var(--acc),0 6px 14px rgba(4,3,24,.35)}
@@ -188,7 +188,7 @@ function grid(){
     c.style.cssText="--c:"+col(n)+";--c2:"+mix(col(n),[20,14,50],.4);
     c.innerHTML='<div class="in" aria-hidden="true">'+(seen?"<b>"+n+"</b>"+(e[5]||L[e[0]]):ART[n]?"":"✦")+'</div><button class="door" aria-label="Case '+n+(n>d?", verrouillée":"")+'">'+n+'</button>';
     const inside=c.querySelector(".in");
-    inside.onclick=()=>{if(c.classList.contains("open"))openDoor(n)};
+    c.addEventListener("click",ev=>{if(c.classList.contains("open")&&!ev.target.closest(".door"))openDoor(n)});
     if(ART[n]){const q=inside;q.classList.add("art");q.style.setProperty("--art","url("+ART[n][0]+")")}
     c.querySelector(".door").onclick=()=>{
       if(n>d){
