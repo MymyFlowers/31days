@@ -40,6 +40,8 @@ h1{font:800 clamp(2.4rem,9vw,4rem)/1 var(--d);letter-spacing:-.02em}
 @keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--acc),0 0 18px rgba(255,197,138,.4)}50%{box-shadow:0 0 0 2px var(--acc),0 0 40px rgba(255,197,138,.85)}}
 .cell.no{animation:no .35s}
 @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cell.bounce{animation:bounce .32s ease-out}
+@keyframes bounce{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
 :is(.door,.btn,.x,input):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 #toast{position:fixed;left:50%;bottom:28px;z-index:30;transform:translate(-50%,20px);padding:10px 18px;border-radius:999px;background:rgba(12,10,40,.92);border:1px solid var(--line);opacity:0;pointer-events:none;transition:.25s;font-size:.95rem;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -51,6 +53,9 @@ h1{font:800 clamp(2.4rem,9vw,4rem)/1 var(--d);letter-spacing:-.02em}
 .n{font:800 3.6rem/1 var(--d);color:var(--acc)}
 h2{font:600 1.25rem var(--d)}
 #mx{max-width:60ch;font-size:1.06rem;line-height:1.6}
+#mx.reveal{animation:message-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes message-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#mx.reveal{animation:none}}
 #mm{display:grid;gap:12px;margin-top:16px}
 img,audio{display:block;width:100%}
 img{border-radius:16px}
@@ -180,6 +185,7 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");
 /* Chaque porte prend une teinte de l’aube : indigo -> violet -> rose -> abricot */
 const pal=[[58,62,140],[122,72,152],[196,96,128],[200,104,86]];
 const col=n=>{const t=(n-1)/30*3,i=Math.min(Math.floor(t),2);return mix(pal[i],pal[i+1],t-i)};
+function bounce(c){c.classList.remove("bounce");void c.offsetWidth;c.classList.add("bounce");c.addEventListener("animationend",()=>c.classList.remove("bounce"),{once:true})}
 function grid(){
   const g=$("#g"),d=day();g.innerHTML="";
   D.forEach((e,i)=>{
@@ -188,14 +194,14 @@ function grid(){
     c.style.cssText="--c:"+col(n)+";--c2:"+mix(col(n),[20,14,50],.4);
     c.innerHTML='<div class="in" aria-hidden="true">'+(seen?"<b>"+n+"</b>"+(e[5]||L[e[0]]):ART[n]?"":"✦")+'</div><button class="door" aria-label="Case '+n+(n>d?", verrouillée":"")+'">'+n+'</button>';
     const inside=c.querySelector(".in");
-    c.addEventListener("click",ev=>{if(c.classList.contains("open")&&!ev.target.closest(".door"))openDoor(n)});
+    c.addEventListener("click",ev=>{if(c.classList.contains("open")&&!ev.target.closest(".door")){bounce(c);setTimeout(()=>openDoor(n),260)}});
     if(ART[n]){const q=inside;q.classList.add("art");q.style.setProperty("--art","url("+ART[n][0]+")")}
     c.querySelector(".door").onclick=()=>{
       if(n>d){
         c.classList.remove("no");void c.offsetWidth;c.classList.add("no");
         toast(d===0?"Ça commence le 1er décembre.":n-d===1?"Pas encore. Reviens demain.":"Cette case s’ouvre le "+n+" décembre.");
-      }else if(c.classList.contains("open"))openDoor(n);
-      else{chime();c.classList.add("open");setTimeout(()=>openDoor(n),650)}
+      }else if(c.classList.contains("open")){bounce(c);setTimeout(()=>openDoor(n),260)}
+      else{chime();bounce(c);c.classList.add("open");setTimeout(()=>openDoor(n),650)}
     };
     g.append(c);
   });
@@ -206,7 +212,9 @@ const ph=s=>{const d=document.createElement("div");d.className="ph";d.textConten
 
 function openDoor(n){
   const e=D[n-1],[t,x,m,a,r]=e,mm=$("#mm");
-  $("#mn").textContent=n;$("#mh").textContent=e[5]||L[t];$("#mx").textContent=x;
+  const message=$("#mx");message.classList.remove("reveal");
+  $("#mn").textContent=n;$("#mh").textContent=e[5]||L[t];message.textContent=x;
+  void message.offsetWidth;message.classList.add("reveal");
   $("#card").dataset.t=t;mm.replaceChildren();
   if(t==="photo"){
     if(m){const f=document.createElement("figure"),i=new Image();f.className="pola";i.alt="";i.onerror=()=>f.replaceWith(ph("Photo à ajouter : "+m));i.onload=()=>requestAnimationFrame(()=>f.classList.add("dev"));i.src=m;f.append(i);mm.append(f)}
