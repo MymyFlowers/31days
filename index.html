@@ -25,6 +25,7 @@ h1{font:800 clamp(2.4rem,9vw,4rem)/1 var(--d);letter-spacing:-.02em}
 .cell{position:relative;aspect-ratio:1/1.18;perspective:640px}
 .cell.wide{grid-column:span 2;aspect-ratio:auto}
 .in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;border-radius:12px;background:radial-gradient(90% 80% at 40% 50%,#ffe3b8,#ffb877 55%,#d9774f);color:#3a1a2e;font:600 .85rem var(--s);box-shadow:inset 0 0 18px rgba(120,40,20,.35)}
+.in{text-align:center}
 .in b{font:800 1.8rem/1 var(--d);opacity:.5}
 .door{position:absolute;inset:0;display:grid;place-content:center;border:0;border-radius:12px;color:#fff;font:800 clamp(1.7rem,7vw,2.4rem)/1 var(--d);cursor:pointer;transform-origin:0 50%;transition:transform .75s cubic-bezier(.3,.8,.3,1),filter .3s;background:linear-gradient(150deg,rgb(var(--c)),rgb(var(--c2)));box-shadow:0 6px 14px rgba(4,3,24,.35);text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .door::before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.24);border-radius:8px}
@@ -110,14 +111,14 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12
 
 <script>
 /* ============ À MODIFIER : le contenu des 31 cases ============
-   Format : ["type", "texte", "fichier ou lien", "réponse (énigme)", "récompense (énigme)"]
+   Format : ["type", "texte", "fichier ou lien", "réponse (énigme)", "récompense (énigme)", "étiquette sur la porte (facultatif)"]
    Types : photo, mot, enigme, son, vocal, bon, defi, souvenir, surprise
    photo  -> fichier dans le dossier photos/   (ex : "photos/1.jpg")
    vocal  -> fichier dans le dossier audio/    (ex : "audio/7.mp3")
    son    -> lien (YouTube, Spotify...)
    Tout ce qui est entre [crochets] est un texte à remplacer. */
 const D=[
-["photo","Premier jour. Un selfie, parce qu’il faut bien commencer quelque part.","photos/1.jpg"],
+["bon","Bon pour une commande Uber Eats, offerte par moi. Tu choisis, je paie. [Valable jusqu’au 31 décembre.]","","","","Uber Eats"],
 ["mot","Une chose que j’aime chez toi : [écris-la ici, pour de vrai]."],
 ["enigme","Plus je sèche, plus je suis mouillée. Qui suis-je ?","","serviette","Bien joué. À demain."],
 ["son","La chanson du jour. [Dis pourquoi tu l’as choisie.]",""],
@@ -192,7 +193,7 @@ function grid(){
     const n=i+1,seen=st.o[n],c=document.createElement("div");
     c.className="cell"+(n===31?" wide":"")+(n>d?" lock":"")+(n===d&&!seen?" today":"")+(n<d&&!seen?" new":"")+(seen?" open":"");
     c.style.cssText="--c:"+col(n)+";--c2:"+mix(col(n),[20,14,50],.4);
-    c.innerHTML='<div class="in" aria-hidden="true">'+(seen?"<b>"+n+"</b>"+L[e[0]]:ART[n]?"":"✦")+'</div><button class="door" aria-label="Case '+n+(n>d?", verrouillée":"")+'">'+n+'</button>';
+    c.innerHTML='<div class="in" aria-hidden="true">'+(seen?"<b>"+n+"</b>"+(e[5]||L[e[0]]):ART[n]?"":"✦")+'</div><button class="door" aria-label="Case '+n+(n>d?", verrouillée":"")+'">'+n+'</button>';
     if(ART[n]){const q=c.querySelector(".in");q.classList.add("art");q.style.setProperty("--art","url("+ART[n][0]+")")}
     c.querySelector(".door").onclick=()=>{
       if(n>d){
