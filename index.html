@@ -205,7 +205,7 @@ function grid(){
 const ph=s=>{const d=document.createElement("div");d.className="ph";d.textContent=s;return d};
 
 function openDoor(n){
-  const [t,x,m,a,r]=D[n-1],mm=$("#mm");
+  const e=D[n-1],[t,x,m,a,r]=e,mm=$("#mm");
   $("#mn").textContent=n;$("#mh").textContent=e[5]||L[t];$("#mx").textContent=x;
   $("#card").dataset.t=t;mm.replaceChildren();
   if(t==="photo"){
