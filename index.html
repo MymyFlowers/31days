@@ -188,7 +188,7 @@ function grid(){
     c.style.cssText="--c:"+col(n)+";--c2:"+mix(col(n),[20,14,50],.4);
     c.innerHTML='<div class="in" aria-hidden="true">'+(seen?"<b>"+n+"</b>"+(e[5]||L[e[0]]):ART[n]?"":"✦")+'</div><button class="door" aria-label="Case '+n+(n>d?", verrouillée":"")+'">'+n+'</button>';
     const inside=c.querySelector(".in");
-    if(seen)inside.onclick=()=>openDoor(n);
+    inside.onclick=()=>{if(c.classList.contains("open"))openDoor(n)};
     if(ART[n]){const q=inside;q.classList.add("art");q.style.setProperty("--art","url("+ART[n][0]+")")}
     c.querySelector(".door").onclick=()=>{
       if(n>d){
