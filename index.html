@@ -110,15 +110,9 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12
 <div id="toast" role="status"></div>
 
 <script>
-/* ============ À MODIFIER : le contenu des 31 cases ============
-   Format : ["type", "texte", "fichier ou lien", "réponse (énigme)", "récompense (énigme)", "étiquette sur la porte (facultatif)"]
-   Types : photo, mot, enigme, son, vocal, bon, defi, souvenir, surprise
-   photo  -> fichier dans le dossier photos/   (ex : "photos/1.jpg")
-   vocal  -> fichier dans le dossier audio/    (ex : "audio/7.mp3")
-   son    -> lien (YouTube, Spotify...)
-   Tout ce qui est entre [crochets] est un texte à remplacer. */
+
 const D=[
-["bon","Bon pour une commande Uber Eats, offerte par moi. Tu choisis, je paie. [Valable jusqu’au 31 décembre.]","","","","Uber Eats"],
+["bon","Bon pour une commande Uber Eats, offerte par moi. Tu choisis quand et je paie [Valable jusqu’au 31 décembre]","","","","Uber Eats"],
 ["mot","Une chose que j’aime chez toi : [écris-la ici, pour de vrai]."],
 ["enigme","Plus je sèche, plus je suis mouillée. Qui suis-je ?","","serviette","Bien joué. À demain."],
 ["son","La chanson du jour. [Dis pourquoi tu l’as choisie.]",""],
@@ -150,11 +144,9 @@ const D=[
 ["surprise","[Une case plus grosse que les autres.]"],
 ["surprise","Dernière case. [Ton message de fin d’année.]"]
 ];
-/* Fan arts (facultatif) : numéro de case -> ["fichier du dossier art/", "crédit de l’artiste"]
-   L’image apparaît derrière la porte quand elle s’ouvre. Exemple :  5:["art/5.jpg","@pseudo"],  */
+
 const ART={
 };
-/* Message affiché avec le feu d’artifice, le 1er janvier */
 const FIN="Bonne année. [Ton message pour le 1er janvier]";
 /* ============ fin de la zone à modifier ============ */
 
